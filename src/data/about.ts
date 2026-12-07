@@ -55,12 +55,13 @@ export const about = {
   polaroid: { caption: "hi, it's me", rotate: 3.5 },
   // Tag kecil di bawah polaroid (ada panah ke sudut kiri-bawah foto)
   tag: { text: "hello!", rotate: -6 },
-  // Tab warna yang menempel di tepi kiri layar. width = lebar tab (px) di layar >= sm.
+  // Tab warna di tepi kiri. Lebar desktop dan mobile sengaja bertingkat, paling panjang di atas.
   tabs: [
-    // Resume: taruh file PDF di public/resume.pdf (atau ganti href ke link Google Drive)
-    { label: "Email for resume", href: `mailto:${site.email}`, icon: "mail", color: "blue", width: 150 },
-    { label: "LinkedIn", href: "https://www.linkedin.com/in/william-jovaski", icon: "linkedin", color: "pink", width: 136 },
-  ] satisfies { label: string; href: string; icon: IconName; color: Accent; width: number }[],
+    // Link resume diatur di src/data/site.ts (site.resumeUrl)
+    { label: "View my resume", href: site.resumeUrl, icon: "file", color: "blue", width: 160, mobileWidth: 116 },
+    { label: "LinkedIn", href: "https://www.linkedin.com/in/william-jovaski", icon: "linkedin", color: "pink", width: 142, mobileWidth: 102 },
+    { label: "Email me", href: "/contact", icon: "mail", color: "yellow", width: 124, mobileWidth: 94 },
+  ] satisfies { label: string; href: string; icon: IconName; color: Accent; width: number; mobileWidth: number }[],
   // Sertifikat di bawah kartu bio. Klik kartu untuk melihat foto sertifikat penuh (lightbox).
   certificates: {
     label: "Certificates",

@@ -10,7 +10,7 @@ import ImageSlot from "@/components/ui/ImageSlot";
 import PixelHeading from "@/components/ui/PixelHeading";
 import StickyNote from "@/components/ui/StickyNote";
 import TechLogo from "@/components/tech/TechLogo";
-import { getProject, projects } from "@/data/projects";
+import { getProject, projects, sortedProjects } from "@/data/projects";
 import { caseStudy } from "@/data/site";
 import { findTech } from "@/data/techstack";
 import { resolveLogo } from "@/lib/techIcons";
@@ -81,7 +81,7 @@ export default async function CaseStudyDetailPage({ params }: PageProps<"/case-s
   const project = getProject(slug);
   if (!project) notFound();
 
-  const ordered = [...projects].sort((a, b) => a.order - b.order).filter((p) => p.hasCaseStudy && !p.isUpcoming);
+  const ordered = sortedProjects.filter((p) => p.hasCaseStudy && !p.isUpcoming);
   const index = ordered.indexOf(project);
   const next = ordered.length > 1 && index !== -1 ? ordered[(index + 1) % ordered.length] : undefined;
 
@@ -138,6 +138,7 @@ export default async function CaseStudyDetailPage({ params }: PageProps<"/case-s
             slug={project.slug}
             title={project.title}
             repoUrl={project.repoUrl}
+            liveUrl={project.liveUrl}
             showViewProject={false}
             className="mt-6"
           />

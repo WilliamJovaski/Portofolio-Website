@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import ProjectGridCard from "@/components/projects/ProjectGridCard";
 import PixelHeading from "@/components/ui/PixelHeading";
-import { projects } from "@/data/projects";
+import { sortedProjects } from "@/data/projects";
 import { caseStudy } from "@/data/site";
 
 export const metadata: Metadata = {
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
 
 /** Featured Works: label tulisan tangan, judul pixel, lalu semua proyek berdampingan (2 kolom di desktop). */
 export default function CaseStudyPage() {
-  const orderedProjects = [...projects].sort((a, b) => a.order - b.order);
+  const orderedProjects = sortedProjects;
 
   return (
     <div className="page-top mx-auto max-w-6xl px-4 pb-6">

@@ -18,7 +18,10 @@ export const site = {
   metaDescription: "Portfolio NAMA KAMU: desain produk, case study, dan eksperimen kecil.",
   role: "AI & Data Science Enthusiast",
   location: "Jakarta, Indonesia",
-  email: "william.jovaskii.com",
+  // Satu-satunya tempat alamat email (dipakai tombol Send email dan link Open in Gmail)
+  email: "william.jovaskii@gmail.com",
+  // Satu-satunya tempat link resume (tab "View my resume")
+  resumeUrl: "https://drive.google.com/file/d/19xWCrXzAHkK1F_GbTr3saIeZTJop-ZCF/view?usp=sharing",
   status: "Open to new work and good problems",
   copyrightYear: 2026, // tahun di footer (statis, ubah manual)
   socials: [
@@ -124,7 +127,8 @@ export const contact = {
   cardText:
     "Have an opportunity, a project proposal, or just want to connect? My inbox is always open",
   button: "Send email",
-  emailSubject: "william.jovaskii@gmail.com",
+  // Subjek email untuk tombol Send email dan link Open in Gmail
+  emailSubject: "Message from portfolio website",
   note: "Open to new work, and good problems",
   polaroids: [
     // Polaroid pertama memakai foto profil dari src/data/about.ts (profilePhoto); di sini cukup caption-nya
@@ -136,6 +140,20 @@ export const contact = {
       caption: "little things",
     },
   ] satisfies (Picture & { caption: string })[],
+};
+
+/** Form "Send me a message" di bawah halaman /contact (id anchor: #message). */
+export const contactForm = {
+  label: "or write it here",
+  heading: "Send me a message",
+  fields: {
+    name: { label: "Name", placeholder: "Your name" },
+    email: { label: "Email", placeholder: "you@example.com" },
+    message: { label: "Message", placeholder: "Tell me about your project, idea, or question..." },
+  },
+  submit: "Send message",
+  sending: "Sending...",
+  gmail: "Open in Gmail",
 };
 
 export const footer = {

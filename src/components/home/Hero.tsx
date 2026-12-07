@@ -1,4 +1,5 @@
 import Link from "next/link";
+import SideTabs from "@/components/about/SideTabs";
 import Arrow from "@/components/ui/Arrow";
 import Avatar from "@/components/ui/Avatar";
 import Chip from "@/components/ui/Chip";
@@ -106,6 +107,9 @@ export default function Hero() {
         <span aria-hidden="true" className="size-3 bg-blue" />
         {hero.cta.label}
       </Link>
+
+      {/* Side tabs versi < xl: di bawah CTA, menempel tepi kiri layar (versi fixed baru tampil mulai xl) */}
+      <SideTabs variant="inline" className="mt-14 ml-[calc(50%-50vw)] hidden self-start sm:block xl:hidden" />
     </section>
   );
 }

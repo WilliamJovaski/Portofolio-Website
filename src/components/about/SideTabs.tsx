@@ -1,40 +1,92 @@
+"use client";
+
 import type { CSSProperties } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Icon } from "@/components/ui/Icons";
 import { accentBg } from "@/components/ui/colors";
 import { about } from "@/data/about";
 import { cn } from "@/lib/cn";
 
+interface SideTabsProps {
+  /**
+   * fixed  : floating di tepi kiri layar, tengah vertikal (root layout).
+   * inline : ikut alur halaman, menempel tepi kiri layar (dipakai di hero Home pada layar < xl).
+   */
+  variant?: "fixed" | "inline";
+  className?: string;
+}
+
 /**
- * Floating sidebar kiri global (Resume, LinkedIn, Email):
- * - Posisi fixed di sisi kiri layar, tengah vertikal (top-1/2 -translate-y-1/2), z-40.
- * - Di mobile (< 768px) disembunyikan (hidden md:block) agar tidak menutupi konten utama.
+ * Tab cepat (Resume, LinkedIn, Email me) dengan panjang bertingkat: paling panjang di atas.
+ * - fixed: selalu tampil. Di HP, tiga tab berlabel diperkecil dan ditempel di kiri bawah.
+ * - inline: dirender oleh Hero pada tablet, di bawah CTA sehingga tidak menimpa avatar atau headline.
  */
-export default function SideTabs({ className }: { className?: string }) {
+export default function SideTabs({ variant = "fixed", className }: SideTabsProps) {
+  const pathname = usePathname();
+  const inline = variant === "inline";
+
   return (
     <nav
-      aria-label="Link cepat"
-      className={cn("fixed top-1/2 left-0 z-40 hidden -translate-y-1/2 md:block", className)}
+      aria-label="Quick links"
+      className={cn(
+        inline
+          ? undefined
+          : cn(
+              // HP: tiga tab berlabel di kiri bawah. Tablet/desktop: tab penuh di tengah kiri.
+              "fixed bottom-6 left-0 z-40 md:top-1/2 md:bottom-auto md:-translate-y-1/2",
+              // Home: tablet (sm-xl) memakai versi inline di hero supaya tidak menimpa avatar
+              pathname === "/" ? "block sm:hidden xl:block" : "block"
+            ),
+        className
+      )}
     >
       <ul className="flex flex-col items-start gap-2.5">
         {about.tabs.map((tab) => {
           const external = tab.href.startsWith("http");
+          const newTab = external || tab.href.endsWith(".pdf");
+          const tabClass = cn(
+            "flex min-h-11 items-center gap-2 rounded-r-xl border-2 border-l-0 border-ink py-2 pr-3 pl-3 shadow-hard transition-transform duration-200 hover:translate-x-2 focus-visible:translate-x-2",
+            // HP: label tetap terlihat dengan lebar 116 / 102 / 94px. Tablet/desktop memakai lebar penuh.
+            inline ? "w-[var(--tab-w)] pl-4" : "w-[var(--tab-mobile-w)] md:w-[var(--tab-w)] md:pl-4",
+            accentBg[tab.color]
+          );
+          const style = {
+            "--tab-w": `${tab.width}px`,
+            "--tab-mobile-w": `${tab.mobileWidth}px`,
+          } as CSSProperties;
+          const content = (
+            <>
+              <Icon name={tab.icon} size={13} className="shrink-0" />
+              <span
+                className={cn(
+                  "whitespace-nowrap font-mono text-[9px] font-medium uppercase tracking-wide md:text-[11px] md:tracking-wider",
+                  "inline"
+                )}
+              >
+                {tab.label}
+              </span>
+            </>
+          );
+
           return (
             <li key={tab.label}>
-              <a
-                href={tab.href}
-                aria-label={tab.label}
-                {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                className={cn(
-                  "flex items-center gap-2 rounded-r-xl border-2 border-l-0 border-ink py-2 pr-3 pl-3 shadow-hard transition-transform duration-200 hover:translate-x-2 focus-visible:translate-x-2 sm:w-[var(--tab-w)] sm:pl-4",
-                  accentBg[tab.color]
-                )}
-                style={{ "--tab-w": `${tab.width}px` } as CSSProperties}
-              >
-                <Icon name={tab.icon} size={13} />
-                <span className="hidden font-mono text-[11px] font-medium uppercase tracking-wider sm:inline">
-                  {tab.label}
-                </span>
-              </a>
+              {newTab ? (
+                <a
+                  href={tab.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={tab.label}
+                  className={tabClass}
+                  style={style}
+                >
+                  {content}
+                </a>
+              ) : (
+                <Link href={tab.href} aria-label={tab.label} className={tabClass} style={style}>
+                  {content}
+                </Link>
+              )}
             </li>
           );
         })}

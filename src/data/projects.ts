@@ -9,7 +9,7 @@ export type ProjectVariant = "phones" | "photo";
 export const PROJECT_PLACEHOLDER_IMAGE = "/images/Projects/proyek1-cover.png";
 
 export interface Project {
-  /** Angka urut tampil: diurutkan `.sort((a, b) => a.order - b.order)` (angka terkecil tampil paling atas). */
+  /** Tie-breaker only: lists are sorted newest to oldest by `date` (see sortProjectsByDate). */
   order: number;
   /** Bagian URL: /case-study/<slug> dan dipakai sebagai React `key={slug}`. */
   slug: string;
@@ -27,6 +27,8 @@ export interface Project {
   videoUrl?: string;
   /** URL repository GitHub proyek (opsional; jika kosong tombol View Repository tidak ditampilkan). */
   repoUrl?: string;
+  /** URL website live (opsional; tombol "Visit live website" di halaman detail hanya tampil jika diisi). */
+  liveUrl?: string;
   /** Apakah proyek memiliki halaman detail Case Study (mengatur tampil/tidaknya tombol View Project). */
   hasCaseStudy: boolean;
   /** Tandai true jika proyek masih On Progress / Upcoming (menampilkan badge On Progress). */
@@ -94,7 +96,7 @@ export const projects: Project[] = [
       { label: "Platform", value: "Web & Mobile", color: "pink" },
     ],
     resultsIntro:
-      "Ringkas hasil proyek di sini: masalah apa yang terselesaikan, metrik apa yang naik, dan pelajaran apa yang kamu bawa ke proyek berikutnya.",
+      "Holy-Bin sorts waste automatically and streams every result to a live dashboard, with 70% detection accuracy and a 2.04-second response time.",
     stats: [
       { value: "70%", label: "Detection accuracy", color: "sky" },
       { value: "2.04S", label: "Response time", color: "yellow" },
@@ -115,6 +117,7 @@ export const projects: Project[] = [
     image: "/images/Projects/hiradraw-cover.png",
     videoUrl: "https://youtu.be/SDILmfL2Ax0?si=dj7Xa4Mihhjq-Gcm?autoplay=1",
     repoUrl: "https://github.com/WilliamJovaski/Katakana",
+    liveUrl: "https://huggingface.co/spaces/KwakKwikKwok/Updated-Learn-Japanese",
     hasCaseStudy: true,
     theme: "ink",
     cardColor: "ink",
@@ -144,7 +147,7 @@ export const projects: Project[] = [
       { label: "Platform", value: "iOS & Android", color: "peach" },
     ],
     resultsIntro:
-      "Ringkas hasil proyek di sini: apa yang berubah setelah fitur dirilis, bagaimana pengguna merespons, dan angka apa yang paling penting.",
+      "HiraDraw recognizes handwritten Japanese characters in real time, reaching 97.3% accuracy with its best CNN model and a 69.0 SUS usability score.",
     stats: [
       { value: "97.3%", label: "Accuration of the best model(CNN)", color: "sky" },
       { value: "<100ms", label: "inference Real-time", color: "yellow" },
@@ -261,6 +264,7 @@ export const projects: Project[] = [
       "Digital.in bridges the gap between small businesses and students looking for real-world experience. Business owners can post projects, students apply and deliver, and payments are held in escrow until both sides confirm — reducing trust risk on both sides. The platform supports role-based workflows for students, business owners, and admins, with OTP authentication and file upload for project deliverables.",
     image: "/images/Projects/Dig-Cover.png",
     repoUrl: "https://github.com/WilliamJovaski/Digitalin",
+    liveUrl: "https://digitalin-rust.vercel.app/",
     hasCaseStudy: true,
     theme: "mint",
     cardColor: "mint",
@@ -421,14 +425,109 @@ export const projects: Project[] = [
       { value: "Soon", label: "Case study & repo", color: "mint" },
     ],
   },
+
+  // 9. Twizzle
+  {
+    order: 9,
+    slug: "Twizzle",
+    folderName: "TWIZZLE",
+    title: "Twizzle",
+    date: "NOVEMBER , 2026",
+    description: "An AI-powered web app that identifies figure skating moves from short video clips.",
+    detailDescription:
+      "Twizzle helps you find out which figure skating move is in a video. Upload a short clip, and the AI tells you whether it is a jump, a spin, or a step sequence, and which one exactly. It recognizes 11 different moves and shows how confident it is in its answer. You can choose a quick check for fast results, or a more careful check for a more accurate answer. The site also includes a guide to each move with example videos, plus profiles of top skaters.",
+    image: "/images/Projects/Twizzle.preview.png",
+    // TODO (optional): YouTube link, e.g. videoUrl: "https://youtu.be/VIDEO_ID",
+    repoUrl: "https://github.com/WilliamJovaski/Twizzle",
+    liveUrl: "https://twizzle-kappa.vercel.app/",
+    hasCaseStudy: true,
+    theme: "green",
+    cardColor: "green",
+    tabColor: "green",
+    tabLabel: "TWIZZLE",
+    variant: "photo",
+    images: {
+      cover: { src: "/images/Projects/Twizzle.preview.png", alt: "Twizzle preview", tone: "ocean" },
+      gallery: [
+        { src: "/images/Projects/Twizzle2.png", alt: "Twizzle screenshot 2", tone: "ocean" },
+        { src: "/images/Projects/Twizzle3.png", alt: "Twizzle screenshot 3", tone: "ocean" },
+        { src: "/images/Projects/Twizzle4.png", alt: "Twizzle screenshot 4", tone: "ocean" },
+      ],
+    },
+    category: ["Web Application"],
+    stack: [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "FastAPI",
+      "Uvicorn",
+      "Gradio",
+      "ONNX Runtime",
+      "PyTorch",
+      "OpenCV",
+      "NumPy",
+      "Hugging Face Spaces",
+      "Vercel",
+      "GitHub",
+    ],
+    meta: [
+      { label: "Role", value: "Front-End Developer & ONNX Inference", color: "sky" },
+      { label: "Timeline", value: "3 Months", color: "yellow" },
+      { label: "Platform", value: "iOS & Android", color: "mint" },
+    ],
+    resultsIntro:
+      "Tested on 3,000 clips the AI had never seen, Twizzle named the right element about 95% of the time.",
+    stats: [
+      { value: "95%", label: "Accuracy on 3,000 unseen test clips", color: "sky" },
+      { value: "11", label: "Skating elements recognized (jumps, spins, steps)", color: "yellow" },
+      { value: "2", label: "Analysis modes: Fast or Accurate", color: "mint" },
+    ],
+  },
 ];
 
-/** Semua proyek diurutkan berdasarkan `order` (angka terkecil = paling atas). */
-export const sortedProjects = [...projects].sort((a, b) => a.order - b.order);
+const MONTHS = [
+  "JANUARY",
+  "FEBRUARY",
+  "MARCH",
+  "APRIL",
+  "MAY",
+  "JUNE",
+  "JULY",
+  "AUGUST",
+  "SEPTEMBER",
+  "OCTOBER",
+  "NOVEMBER",
+  "DECEMBER",
+];
+
+/** "MARCH , 2026" -> sortable number. Returns null for dates without a month and year (e.g. "TODO", "ON PROGRESS · 2026"). */
+export function projectDateValue(date: string): number | null {
+  const match = date.toUpperCase().match(/([A-Z]+)\s*,?\s*(\d{4})/);
+  if (!match) return null;
+  const month = MONTHS.indexOf(match[1]);
+  return month === -1 ? null : Number(match[2]) * 12 + month;
+}
+
+/**
+ * Newest to oldest by `date`. Projects without a valid date come next, upcoming placeholders last.
+ * `order` only breaks ties.
+ */
+export function sortProjectsByDate(list: readonly Project[]): Project[] {
+  const group = (p: Project) => (p.isUpcoming ? 2 : projectDateValue(p.date) === null ? 1 : 0);
+  return [...list].sort(
+    (a, b) =>
+      group(a) - group(b) ||
+      (projectDateValue(b.date) ?? 0) - (projectDateValue(a.date) ?? 0) ||
+      a.order - b.order
+  );
+}
+
+/** All projects sorted newest to oldest (see sortProjectsByDate). */
+export const sortedProjects = sortProjectsByDate(projects);
 
 export const getProject = (slug: string) =>
   projects.find((p) => p.slug.toLowerCase() === slug.toLowerCase());
 
-/** Kartu bertumpuk di Home menampilkan semua proyek sesuai urutan `order`. */
+/** Kartu bertumpuk di Home menampilkan semua proyek, newest to oldest. */
 export const HOME_PROJECT_LIMIT = projects.length;
 export const homeProjects = sortedProjects;

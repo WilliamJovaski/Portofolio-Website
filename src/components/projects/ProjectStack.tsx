@@ -1,9 +1,9 @@
 import ProjectStackCard from "./ProjectStackCard";
-import { projects } from "@/data/projects";
+import { sortedProjects } from "@/data/projects";
 
 /** Home: kartu proyek bertumpuk tanpa judul section (judul hanya untuk screen reader). */
 export default function ProjectStack() {
-  const orderedProjects = [...projects].sort((a, b) => a.order - b.order);
+  const orderedProjects = sortedProjects;
 
   return (
     <section id="projects" aria-labelledby="projects-title" className="section-y mx-auto max-w-6xl px-4">

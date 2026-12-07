@@ -9,6 +9,8 @@ interface ProjectActionButtonsProps {
   slug: string;
   title: string;
   repoUrl?: string;
+  /** URL website live: tombol "Visit live website" hanya tampil jika diisi (dipakai di halaman detail). */
+  liveUrl?: string;
   /** Di kartu proyek tampilkan keduanya; di halaman detail Case Study cukup tombol repo. */
   showViewProject?: boolean;
   /** Jika proyek masih Upcoming / On Progress, tampilkan badge status. */
@@ -42,12 +44,14 @@ export default function ProjectActionButtons({
   slug,
   title,
   repoUrl,
+  liveUrl,
   showViewProject = true,
   isUpcoming = false,
   className,
 }: ProjectActionButtonsProps) {
   const hasRepo = Boolean(repoUrl && repoUrl.trim().length > 0);
-  if (!showViewProject && !hasRepo && !isUpcoming) return null;
+  const hasLive = Boolean(liveUrl && liveUrl.trim().length > 0);
+  if (!showViewProject && !hasRepo && !hasLive && !isUpcoming) return null;
 
   return (
     <div className={cn("relative z-10 flex flex-wrap items-center gap-3", className)}>
@@ -86,6 +90,20 @@ export default function ProjectActionButtons({
         >
           <GitHubIcon size={16} />
           <span>View Repository</span>
+        </a>
+      )}
+
+      {hasLive && (
+        <a
+          href={liveUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`Visit the live website for ${title}`}
+          onClick={(e) => e.stopPropagation()}
+          className={cn(btnBase, "border-ink bg-primary text-ink hover:bg-primary-hover active:bg-primary-active")}
+        >
+          <Icon name="arrow-up-right" size={14} />
+          <span>Visit live website</span>
         </a>
       )}
     </div>

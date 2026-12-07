@@ -59,13 +59,12 @@ export default function ContactPage() {
       <div className="mx-auto mt-10 max-w-xl">
         <StickyNote color="sky" rotate={-1.5} className="p-6 text-left md:p-8">
           <p className="font-mono text-[13px] uppercase leading-relaxed tracking-wide">{contact.cardText}</p>
-          <a
-            href={mailto}
-            className={buttonClass("solid", "mt-6")}
-          >
-            <Icon name="mail" size={13} />
-            {contact.button}
-          </a>
+          <div className="mt-6 flex justify-center">
+            <a href={mailto} className={buttonClass("solid", "max-w-full")}>
+              <Icon name="mail" size={13} />
+              {contact.button}
+            </a>
+          </div>
         </StickyNote>
       </div>
 
